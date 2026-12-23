@@ -410,6 +410,20 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
     <button type="button" onclick="toggleInfoTab(4)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:11px 8px;color:#fde68a;font-size:.86rem;font-weight:700;cursor:pointer">📁 建材與合約保固</button>
     <button type="button" onclick="toggleInfoTab(5)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:11px 8px;color:#fde68a;font-size:.86rem;font-weight:700;cursor:pointer">📁 結構與防水工法</button>
     <button type="button" onclick="toggleInfoTab(6)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:11px 8px;color:#fde68a;font-size:.86rem;font-weight:700;cursor:pointer">📁 自地自建與增建</button>
+    <button type="button" onclick="toggleInfoTab(7)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 舊屋改建與補助</button>
+    <button type="button" onclick="toggleInfoTab(8)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 服務全區與避坑</button>
+    <button type="button" onclick="toggleInfoTab(9)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 水電重拉與弱電</button>
+    <button type="button" onclick="toggleInfoTab(10)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 木作天花與油漆</button>
+    <button type="button" onclick="toggleInfoTab(11)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 廠房農舍與店面</button>
+    <button type="button" onclick="toggleInfoTab(12)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 拆除清運與驗收</button>
+    <button type="button" onclick="toggleInfoTab(13)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 地震耐震與補強</button>
+    <button type="button" onclick="toggleInfoTab(14)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 外牆高空與吊車</button>
+    <button type="button" onclick="toggleInfoTab(15)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 廚具衛浴與設備</button>
+    <button type="button" onclick="toggleInfoTab(16)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 頂樓隔熱太陽能</button>
+    <button type="button" onclick="toggleInfoTab(17)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 地坪磁磚與地板</button>
+    <button type="button" onclick="toggleInfoTab(18)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 採光罩門窗格柵</button>
+    <button type="button" onclick="toggleInfoTab(19)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 化糞池污水排水</button>
+    <button type="button" onclick="toggleInfoTab(20)" style="background:#21242c;border:1px solid rgba(212,175,55,.45);border-radius:10px;padding:9px 6px;color:#fde68a;font-size:.8rem;font-weight:700;cursor:pointer">📁 中古屋買房裝修</button>
   </div>
   <div id="info-tab-1" style="display:none;background:#21242c;border-radius:10px;padding:12px 14px;font-size:.85rem;line-height:1.65;color:#d1d5db">
     <p style="margin:0 0 8px"><strong style="color:#fde68a">Q1 費用如何評估？</strong>依屋齡、拆除範圍與建材評估，免費到府丈量並提供明細報價，不隨意追加預算。</p>
@@ -441,24 +455,15 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
     <p style="margin:0"><strong style="color:#fde68a">合法增建與空間擴充：</strong>提供透天一至二樓增建、廚房外推、車庫鐵皮鋼構與採光罩規劃，依預算與基地條件提供最務實的建築配置建議。</p>
   </div>
 </section>
-<script>function toggleInfoTab(n){for(var i=1;i<=6;i++){var el=document.getElementById('info-tab-'+i);if(el)el.style.display=(i===n&&el.style.display==='none')?'block':'none';}}</script>
-    <p style="margin:0"><strong style="color:#fde68a">泥作與結構補強：</strong>地壁磚採軟底／硬底標準工法鋪貼不空心；老屋壁癌徹底刨除見磚並施作抗鹼底漆；增建結構落實植筋綁紮與混凝土磅數控管。</p>
-  </div>
-  <div id="info-tab-6" style="display:none;background:#21242c;border-radius:10px;padding:12px 14px;font-size:.85rem;line-height:1.65;color:#d1d5db">
-    <p style="margin:0 0 6px"><strong style="color:#fde68a">自地自建與廠房鋼構：</strong>承接大台南透天住宅自地自建、農舍資材室興建、RC鋼筋混凝土結構與 H 型鋼構廠房倉庫工程，從整地基礎到室內裝修一貫作業。</p>
-    <p style="margin:0"><strong style="color:#fde68a">合法增建與空間擴充：</strong>提供透天一至二樓增建、廚房外推、車庫鐵皮鋼構與採光罩規劃，依預算與基地條件提供最務實的建築配置建議。</p>
-  </div>
-</section>
-<script>function toggleInfoTab(n){for(var i=1;i<=6;i++){var el=document.getElementById('info-tab-'+i);if(el)el.style.display=(i===n&&el.style.display==='none')?'block':'none';}}</script>
+<script>function toggleInfoTab(n){for(var i=1;i<=20;i++){var el=document.getElementById('info-tab-'+i);if(el)el.style.display=(i===n&&el.style.display==='none')?'block':'none';}}</script>
 <div id="modal" class="modal" onclick="closeModal()">
-<div class="modal-box" onclick="event.stopPropagation()">
-<img id="modal-img" src="" alt="預覽圖">
-<div id="modal-title" class="modal-title"></div>
-<div id="modal-sub" class="modal-sub"></div>
-<button type="button" class="modal-close" onclick="closeModal()">關閉視窗</button>
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <img id="modal-img" src="" alt="預覽圖">
+    <div id="modal-title" class="modal-title"></div>
+    <div id="modal-sub" class="modal-sub"></div>
+    <button type="button" class="modal-close" onclick="closeModal()">關閉視窗</button>
+  </div>
 </div>
-</div>
-
 <script>
 function fallbackCopy(text){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
 function downloadVCard(){var isLine=/Line/i.test(navigator.userAgent);if(isLine){alert("【溫馨提醒】\nLINE 內建瀏覽器會阻擋直接儲存通訊錄。\n\n請點擊畫面右上角「⋮」或右下角分享圖示，選擇「使用預設瀏覽器開啟（Safari / Chrome）」，再按一次按鈕即可一鍵存入通訊錄！");return;}var vcard="BEGIN:VCARD\r\nVERSION:3.0\r\nN:潘;郁翔;;;\r\nFN:潘郁翔 - 翔大工程行\r\nORG:翔大工程行\r\nTITLE:負責人｜工程統包\r\nTEL;TYPE=CELL,VOICE:0903131083\r\nADR;TYPE=WORK:;;台南市大內區頭社里頭社131之2號1樓;;;;\r\nNOTE:統一編號：47951830｜新建、改修、改建全案責任統包（LINE ID：0903131083）\r\nEND:VCARD";var blob=new Blob([vcard],{type:"text/vcard;charset=utf-8;"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="翔大工程行_潘郁翔.vcf";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);}
