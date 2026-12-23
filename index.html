@@ -19,7 +19,8 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
 .info-line{font-size:14px;line-height:1.8;color:#eaeaea;}
 .info-line a{color:var(--accent);font-weight:bold;text-decoration:none;}
 .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.btn{padding:12px 8px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;color:#fff;display:flex;align-items:center;justify-content:center;}
+.btn{padding:12px 8px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;color:var(--text-white);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
+.btn:active{opacity:0.8;}
 .btn-full{grid-column:span 2;}
 .btn-orange{background:var(--accent);}
 .btn-line{background:var(--line-green);}
@@ -64,10 +65,10 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
 <div class="info-line">公司地址：台南市大內區頭社里頭社131之2號1樓</div>
 </div>
 <div class="btn-grid">
-<button class="btn btn-orange btn-full" onclick="downloadVCard()">一鍵加入手機通訊錄</button>
+<button type="button" class="btn btn-orange btn-full" onclick="downloadVCard()">一鍵加入手機通訊錄</button>
 <a href="tel:0903131083" class="btn btn-gray">立即撥打電話</a>
-<button class="btn btn-line" onclick="copyLine()">複製 LINE ID 諮詢</button>
-<button class="btn btn-gray btn-full" onclick="shareCard()">分享這張電子名片</button>
+<button type="button" class="btn btn-line" onclick="copyLine()">複製 LINE ID 諮詢</button>
+<button type="button" class="btn btn-gray btn-full" onclick="shareCard()">分享這張電子名片</button>
 </div>
 </div>
 <div class="service-section">
@@ -90,9 +91,61 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
 </div>
 </div>
 <script>
-function downloadVCard(){const vcard=["BEGIN:VCARD","VERSION:3.0","N:潘;郁翔;;;","FN:潘郁翔 - 翔大工程行","ORG:翔大工程行","TITLE:負責人｜工程統包","TEL;TYPE=CELL:0903-131-083","ADR;TYPE=WORK:;;台南市大內區頭社里頭社131之2號1樓;;;;","NOTE:統一編號：47951830｜服務項目：新建、改修、改建全案責任統包（同LINE ID：0903131083）","END:VCARD"].join("\n");const blob=new Blob([vcard],{type:"text/vcard;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="翔大工程行_潘郁翔.vcf";a.click();URL.revokeObjectURL(url);}
-function copyLine(){navigator.clipboard.writeText("0903131083");alert("已複製 LINE ID（0903131083）！請開啟 LINE 搜尋電話號碼加入好友。");}
-function shareCard(){if(navigator.share){navigator.share({title:'翔大工程行｜潘郁翔 電子名片',text:'新建・改修・改建全案責任統包｜大台南地區免費現場丈量估價',url:window.location.href});}else{navigator.clipboard.writeText(window.location.href);alert("名片網址已複製！可直接貼上傳送給客戶。");}}
+function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+}
+function downloadVCard(){
+    var isLine = /Line/i.test(navigator.userAgent);
+    if(isLine){
+        alert("【溫馨提醒】\nLINE 內建瀏覽器會阻擋直接儲存通訊錄。\n\n請點擊畫面右上角「⋮」或右下角分享圖示，選擇「使用預設瀏覽器開啟（Safari / Chrome）」，再按一次按鈕即可一鍵存入通訊錄！");
+        return;
+    }
+    var vcard = "BEGIN:VCARD\r\nVERSION:3.0\r\nN:潘;郁翔;;;\r\nFN:潘郁翔 - 翔大工程行\r\nORG:翔大工程行\r\nTITLE:負責人｜工程統包\r\nTEL;TYPE=CELL,VOICE:0903131083\r\nADR;TYPE=WORK:;;台南市大內區頭社里頭社131之2號1樓;;;;\r\nNOTE:統一編號：47951830｜新建、改修、改建全案責任統包（LINE ID：0903131083）\r\nEND:VCARD";
+    var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "翔大工程行_潘郁翔.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+function copyLine(){
+    var id = "0903131083";
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(id).then(function(){
+            alert("已複製 LINE ID：0903131083\n請開啟 LINE「加入好友」➔「搜尋電話號碼」貼上即可！");
+        }).catch(function(){
+            fallbackCopy(id);
+            alert("已複製 LINE ID：0903131083\n請開啟 LINE「加入好友」➔「搜尋電話號碼」貼上即可！");
+        });
+    } else {
+        fallbackCopy(id);
+        alert("已複製 LINE ID：0903131083\n請開啟 LINE「加入好友」➔「搜尋電話號碼」貼上即可！");
+    }
+}
+function shareCard(){
+    var url = window.location.href;
+    if(navigator.share){
+        navigator.share({
+            title: "翔大工程行｜潘郁翔 電子名片",
+            text: "新建・改修・改建全案責任統包｜大台南地區免費現場丈量估價",
+            url: url
+        }).catch(function(){});
+    } else {
+        fallbackCopy(url);
+        alert("名片網址已複製！可直接到 LINE 貼上傳送給客戶：\n" + url);
+    }
+}
 </script>
 </body>
 </html>
