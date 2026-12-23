@@ -247,38 +247,7 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
     document.getElementById('folder-viewer').style.display = 'none';
   }
 </script>
-      title: '老屋翻修與泥作',
-      photos: [
-        { src: 'photos/renovation/01.jpg', caption: '01｜室內隔間拆除與整地' },
-        { src: 'photos/renovation/02.jpg', caption: '02｜泥作砌磚與牆面粉光' }
-      ]
-    },
-    waterproof: {
-      title: '防水與外牆修繕',
-      photos: [
-        { src: 'photos/waterproof/01.jpg', caption: '01｜浴室防水塗佈與試水' },
-        { src: 'photos/waterproof/02.jpg', caption: '02｜外牆防水與收邊處理' }
-      ]
-    }
-  };
-
-  function openFolder(key) {
-    const album = ALBUMS[key];
-    if (!album) return;
-    document.getElementById('folder-viewer-title').textContent = '📂 ' + album.title;
-    const grid = document.getElementById('folder-viewer-grid');
-    grid.innerHTML = album.photos.map(function(item) {
-      return '<div onclick="openImg(this)" style="cursor: pointer; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #ddd;">' +
-        '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;">' +
-        '<div style="padding: 8px; font-size: 12px; color: #222;">' + item.caption + '</div>' +
-      '</div>';
-    }).join('');
-    document.getElementById('folder-viewer').style.display = 'block';
-  }
-
-  function closeFolder() {
-    document.getElementById('folder-viewer').style.display = 'none';
-  }
+      
 </script>
   <!-- 線上快速諮詢與一鍵傳 LINE 區塊 -->
   <section id="quote-form" style="max-width: 600px; margin: 24px auto; padding: 22px; background: #1a1a1a; border: 1px solid #d4af37; border-radius: 12px; color: #f5f5f5; font-family: sans-serif; text-align: left;">
