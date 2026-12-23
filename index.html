@@ -400,63 +400,29 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
       if (navigator.clipboard) {
         navigator.clipboard.writeText(msg).catch(function() {});
       }
-
-      const lineUrl = 'https://line.me' + '/R/share?text=' + encodeURIComponent(msg);
-
-      window.location.href = lineUrl;
-    }
-  </script>
-<div class="bottom-cta"><div class="highlight">大台南地區免費到府丈量・透明分項報價</div><div class="sub">潘先生 0903-131-083（同 LINE 搜尋電話即可諮詢）</div></div>
-</div>
-</div>
-<!-- 屋主常見問題（手風琴折疊卡片版） -->
-<section style="max-width:460px;margin:20px auto 16px;padding:18px 16px;background:#16181d;border:1px solid rgba(212,175,55,.45);border-radius:16px;color:#f3f4f6">
-  <h2 style="font-size:1.05rem;color:#f5c451;text-align:center;margin:0 0 14px;letter-spacing:1px">常見問題解答（點擊展開）</h2>
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px;margin-bottom:10px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">Q1：翻修與修繕費用如何評估？</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.6;margin:8px 0 0">依屋齡、拆除範圍與建材等級評估，提供免費到府丈量與明細報價，施工期間不隨意追加預算。</p>
-  </details>
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px;margin-bottom:10px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">Q2：單項工程或局部修繕有承接嗎？</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.6;margin:8px 0 0">有！包含浴室翻新、頂樓防水、泥作磁磚、鐵皮車庫與鋁門窗皆有承接，並享完工保固。</p>
-  </details>
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px;margin-bottom:10px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">Q3：現場丈量是否免費？服務範圍？</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.6;margin:8px 0 0">大台南全區皆免費到府估價，歡迎先傳現場照片進行初步評估。</p>
-  </details>
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">Q4：找統包工程行有什麼好處？</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.6;margin:8px 0 0">單一窗口統籌各工種進場順序，避免介面互推責任，工期精準且由負責人親自監工把關。</p>
-  </details>
+<section style="max-width:460px;margin:18px auto 100px;padding:18px 16px;background:#16181d;border:1px solid rgba(212,175,55,.45);border-radius:16px;color:#f3f4f6">
+  <h2 style="font-size:1.05rem;color:#f5c451;text-align:center;margin:0 0 14px">屋主資訊百科｜點擊資料夾瀏覽說明</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
+    <button type="button" onclick="toggleInfoTab(1)" style="background:#21242c;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px 6px;color:#fde68a;font-size:.82rem;font-weight:700;cursor:pointer">📁<br>常見問題</button>
+    <button type="button" onclick="toggleInfoTab(2)" style="background:#21242c;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px 6px;color:#fde68a;font-size:.82rem;font-weight:700;cursor:pointer">📁<br>行情與案例</button>
+    <button type="button" onclick="toggleInfoTab(3)" style="background:#21242c;border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px 6px;color:#fde68a;font-size:.82rem;font-weight:700;cursor:pointer">📁<br>熱門搜尋項</button>
+  </div>
+  <div id="info-tab-1" style="display:none;background:#21242c;border-radius:10px;padding:12px 14px;font-size:.85rem;line-height:1.65;color:#d1d5db">
+    <p style="margin:0 0 8px"><strong style="color:#fde68a">Q1 費用如何評估？</strong>依屋齡、拆除範圍與建材評估，免費到府丈量並提供明細報價，不隨意追加預算。</p>
+    <p style="margin:0 0 8px"><strong style="color:#fde68a">Q2 局部修繕有承接嗎？</strong>有！浴室翻新、頂樓防水、泥作磁磚、鐵皮車庫與鋁門窗皆有承接並享保固。</p>
+    <p style="margin:0 0 8px"><strong style="color:#fde68a">Q3 丈量免費與服務區？</strong>大台南全區免費到府估價，歡迎先傳現場照片初估。</p>
+    <p style="margin:0"><strong style="color:#fde68a">Q4 找統包的好處？</strong>單一窗口協調水電泥作木作，避免互推責任，工期精準並由負責人親自監工。</p>
+  </div>
+  <div id="info-tab-2" style="display:none;background:#21242c;border-radius:10px;padding:12px 14px;font-size:.85rem;line-height:1.65;color:#d1d5db">
+    <p style="margin:0 0 8px"><strong style="color:#fde68a">📊 台南工程行情參考：</strong>全屋翻新約 5～9 萬／坪；浴室翻新統包約 10～18 萬／間；頂樓外牆防水約 2,500～4,500 元／坪；鐵皮鋼構採光罩依現場丈量精算。</p>
+    <p style="margin:0"><strong style="color:#fde68a">🏗️ 在地施工案例：</strong>涵蓋大內、善化、新市透天老屋格局重整與結構增建，以及永康、麻豆、官田屋頂防水隔熱與外牆拉皮工程。</p>
+  </div>
+  <div id="info-tab-3" style="display:none;background:#21242c;border-radius:10px;padding:12px 14px;font-size:.85rem;line-height:1.65;color:#d1d5db">
+    <p style="margin:0 0 6px"><strong style="color:#fde68a">漏水防水與泥作水電：</strong>台南頂樓抓漏、浴室防水、壁癌處理、外牆拉皮、泥作貼磚師傅、全室水電管線重拉、拆除清運、油漆粉刷。</p>
+    <p style="margin:0"><strong style="color:#fde68a">增建鐵件與服務地區：</strong>透天增建、自地自建、車庫鐵皮鋼構、採光罩、6米電動捲門、氣密鋁門窗。服務大內、善化、新市、麻豆、官田、玉井、永康、安南及台南全區。</p>
+  </div>
 </section>
-  <!-- 台南工程行情與在地實績日誌（手風琴折疊卡片版・提升文字搜尋排名） -->
-<section style="max-width:460px;margin:16px auto 100px;padding:18px 16px;background:#16181d;border:1px solid rgba(212,175,55,.45);border-radius:16px;color:#f3f4f6">
-  <h2 style="font-size:1.05rem;color:#f5c451;text-align:center;margin:0 0 14px;letter-spacing:1px">台南工程行情參考與在地案例（點擊展開）</h2>
-  
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px;margin-bottom:10px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">📊 台南老屋翻修・浴室翻新・防水工程行情參考</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.65;margin:8px 0 0">
-      • <strong>全屋翻新／老屋整修</strong>：約 5～9 萬／坪（視拆除程度、水電管線全室更新與泥作磁磚等級而定）。<br>
-      • <strong>單間浴室翻新統包</strong>：約 10～18 萬／間（含拆除清運、防水層施作、壁地磚鋪貼與基本衛浴安裝）。<br>
-      • <strong>頂樓／外牆防水抓漏</strong>：約 2,500～4,500 元／坪（含高壓清洗、裂縫補強與多道彈性防水材施作）。<br>
-      • <strong>車庫鐵皮鋼構／採光罩</strong>：依跨距、H型鋼或方管規格與浪板材質現場丈量精算。
-    </p>
-  </details>
-
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px;margin-bottom:10px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">🏗️ 大內・善化・新市｜透天老屋翻修與結構增建案例</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.65;margin:8px 0 0">
-      針對大台南地區 30 年以上透天厝與磚造老屋，提供格局拆除重整、RC鋼筋混凝土結構補強、一至二樓增建及水電管線全室抽換。施工前提供分項報價單，工期透明可控。
-    </p>
-  </details>
-
-  <details style="background:#21242c;border-radius:10px;padding:11px 14px">
-    <summary style="color:#fde68a;font-weight:700;font-size:.92rem;cursor:pointer">💧 永康・麻豆・官田｜屋頂防水隔熱與外牆拉皮案例</summary>
-    <p style="color:#d1d5db;font-size:.86rem;line-height:1.65;margin:8px 0 0">
-      解決台南透天厝常見的頂樓積水滲漏、女兒牆裂縫與室內壁癌問題，採用高耐候防水塗料搭配隔熱工法，並承接外牆磁磚修補、氣密鋁門窗及電動捲門更新工程。
-    </p>
-  </details>
-</section>
+<script>function toggleInfoTab(n){for(var i=1;i<=3;i++){var el=document.getElementById('info-tab-'+i);if(el)el.style.display=(i===n&&el.style.display==='none')?'block':'none';}}</script>
   <!-- 台南業主熱門搜尋項目索引（手風琴折疊卡片版・精準命中長尾關鍵字） -->
 <section style="max-width:460px;margin:16px auto 100px;padding:18px 16px;background:#16181d;border:1px solid rgba(212,175,55,.45);border-radius:16px;color:#f3f4f6">
   <h2 style="font-size:1.05rem;color:#f5c451;text-align:center;margin:0 0 14px;letter-spacing:1px">大台南房屋修繕與熱門搜尋項目（點擊展開）</h2>
