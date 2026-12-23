@@ -237,38 +237,62 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
         <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">5. 您的稱呼與聯絡電話</label>
         <input type="text" id="q_contact" placeholder="例：陳先生 0912-345-678" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #262626; color: #fff; box-sizing: border-box;">
       </div>
+<div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">6. 預算範圍（選填）</label>
+        <select id="q_budget" style="width: 100%; box-sizing: border-box; padding: 10px; border-radius: 6px; background: #1f1f1f; color: #fff; border: 1px solid #444; font-size: 1em;">
+          <option value="未填寫">尚未決定／想先聽建議</option>
+          <option value="30 萬內">30 萬內</option>
+          <option value="30 萬～100 萬">30 萬～100 萬</option>
+          <option value="100 萬～300 萬">100 萬～300 萬</option>
+          <option value="300 萬以上">300 萬以上</option>
+        </select>
+      </div>
 
-      <button onclick="sendToLine()" style="margin-top: 8px; padding: 14px; background: #06C755; color: #fff; font-weight: bold; font-size: 1.05em; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(6, 199, 85, 0.25);">
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">7. 預計開工時段（選填）</label>
+        <select id="q_time" style="width: 100%; box-sizing: border-box; padding: 10px; border-radius: 6px; background: #1f1f1f; color: #fff; border: 1px solid #444; font-size: 1em;">
+          <option value="未填寫">彈性／先詢價評估</option>
+          <option value="1 個月內">1 個月內（急件）</option>
+          <option value="1～3 個月內">1～3 個月內</option>
+          <option value="半年內">半年內</option>
+        </select>
+      </div>
+
+      <button onclick="sendToLine()" style="margin-top: 8px; padding: 14px; background: #06C755; color: #fff; border: none; border-radius: 8px; font-size: 1em; font-weight: bold; cursor: pointer;">
         一鍵帶入文字傳送至 LINE 諮詢
       </button>
-      <p style="text-align: center; font-size: 0.8em; color: #999; margin: 0;">※ 點擊後請在 LINE 好友清單選擇「潘先生」傳送（系統亦會自動複製文字備用）</p>
+      <p style="text-align: center; font-size: 0.8em; color: #999; margin: 0;">※ 點擊後請在 LINE 好友清單選擇「潘先生」傳送（系統亦會自動複製文字備用）。<br>※ 文字送出後，歡迎直接補傳 2～3 張現場照片或平面圖，方便丈量前先掌握屋況。</p>
     </div>
   </section>
 
   <script>
-  function sendToLine() {
-    const loc = document.getElementById('q_location').value.trim() || '未填寫';
-    const type = document.getElementById('q_type').value;
-    const ping = document.getElementById('q_ping').value.trim() || '未填寫';
-    const detail = document.getElementById('q_detail').value.trim() || '未填寫';
-    const contact = document.getElementById('q_contact').value.trim() || '未填寫';
+    function sendToLine() {
+      const loc = document.getElementById('q_location').value.trim() || '未填寫';
+      const type = document.getElementById('q_type').value;
+      const ping = document.getElementById('q_ping').value.trim() || '未填寫';
+      const detail = document.getElementById('q_detail').value.trim() || '未填寫';
+      const contact = document.getElementById('q_contact').value.trim() || '未填寫';
+      const budget = document.getElementById('q_budget').value;
+      const time = document.getElementById('q_time').value;
 
-    const msg = '【翔大工程行｜線上估價諮詢】\n' +
-                '📍 工程地點：' + loc + '\n' +
-                '🏗️ 工程類型：' + type + '\n' +
-                '📐 大約坪數：' + ping + '\n' +
-                '📝 需求說明：' + detail + '\n' +
-                '👤 聯絡資訊：' + contact + '\n' +
-                '想預約免費現場丈量估價，謝謝！';
+      const msg = '【翔大工程行｜線上估價諮詢】\n' +
+        '📍 工程地點：' + loc + '\n' +
+        '🏗️ 工程類型：' + type + '\n' +
+        '📐 大約坪數：' + ping + '\n' +
+        '📝 需求說明：' + detail + '\n' +
+        '👤 聯絡資訊：' + contact + '\n' +
+        '💰 預算範圍：' + budget + '\n' +
+        '🗓️ 預計開工：' + time + '\n' +
+        '想預約免費現場丈量估價，謝謝！（稍後會再補傳現場照片或圖面）';
 
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(msg).catch(function() {});
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).catch(function() {});
+      }
+
+      const lineUrl = 'https://line.me' + '/R/share?text=' + encodeURIComponent(msg);
+
+      window.location.href = lineUrl;
     }
-
-  const lineUrl = 'https://line.me' + '/R/share?text=' + encodeURIComponent(msg);
-
-   window.location.href = lineUrl;
-  }
   </script>
 <div class="bottom-cta"><div class="highlight">大台南地區免費到府丈量・透明分項報價</div><div class="sub">潘先生 0903-131-083（同 LINE 搜尋電話即可諮詢）</div></div>
 </div>
