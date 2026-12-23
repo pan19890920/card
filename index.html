@@ -172,16 +172,81 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
 </div>
 </div>
 
-<div class="portfolio-section">
-<div class="port-header"><span class="port-title">工程實績｜結構與現場施工</span><span class="port-brand">翔大工程行</span></div>
-<div class="port-tip">點擊照片可放大檢視施工細節</div>
-<div class="work-grid">
-<div class="work-item" onclick="openImg(this)"><img src="work1.jpg.jpg" onerror="this.onerror=null;this.src='work1.jpg';" class="work-img"><div class="work-desc"><h4><span>01｜</span>模板組立與支撐工程</h4><p>精準放樣組模、鋼管支撐穩固，確保結構尺寸垂直度</p></div></div>
-<div class="work-item" onclick="openImg(this)"><img src="work4.jpg.jpg" onerror="this.onerror=null;this.src='work4.jpg';" class="work-img"><div class="work-desc"><h4><span>02｜</span>樓板配筋與混凝土灌漿</h4><p>雙層鋼筋綁紮、管線預埋定位，確實搗實整平養護</p></div></div>
-<div class="work-item" onclick="openImg(this)"><img src="work3.jpg.jpg" onerror="this.onerror=null;this.src='work3.jpg';" class="work-img"><div class="work-desc"><h4><span>03｜</span>RC 樓梯結構模板澆置</h4><p>踏階高程精準放樣、滿堂支撐加固，打造安全耐用結構</p></div></div>
-<div class="work-item" onclick="openImg(this)"><img src="work2.jpg.jpg" onerror="this.onerror=null;this.src='work2.jpg';" class="work-img"><div class="work-desc"><h4><span>04｜</span>牆體雙層鋼筋綁紮工程</h4><p>高密度鋼筋網綁紮與支撐加固，強化建築耐震結構強度</p></div></div>
-<div class="work-item wide" onclick="openImg(this)"><img src="work5.jpg.jpg" onerror="this.onerror=null;this.src='work5.jpg';" class="work-img"><div class="work-desc"><h4><span>05｜</span>增建與外牆結構整合施工</h4><p>新舊結構植筋銜接、陽台與外牆細部收邊，從基礎到完工單一窗口嚴格把關</p></div></div>
-</div>
+<section class="portfolio-section">
+  <div class="port-title">工程實績｜點擊資料夾瀏覽各工種施工照</div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px;">
+    <button type="button" onclick="openFolder('structure')" style="text-align: left; padding: 14px; background: #1e2022; color: #fff; border: 1px solid #3a3d42; border-left: 4px solid #ff6b00; border-radius: 10px; cursor: pointer;">
+      <div style="font-weight: bold; font-size: 15px;">📁 結構新建與增建</div>
+      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">模板・配筋・灌漿（5 張）</div>
+    </button>
+
+    <button type="button" onclick="openFolder('renovation')" style="text-align: left; padding: 14px; background: #1e2022; color: #fff; border: 1px solid #3a3d42; border-left: 4px solid #ff6b00; border-radius: 10px; cursor: pointer;">
+      <div style="font-weight: bold; font-size: 15px;">📁 老屋翻修與泥作</div>
+      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">拆除・砌磚・貼磚（2 張）</div>
+    </button>
+
+    <button type="button" onclick="openFolder('waterproof')" style="text-align: left; padding: 14px; background: #1e2022; color: #fff; border: 1px solid #3a3d42; border-left: 4px solid #ff6b00; border-radius: 10px; cursor: pointer;">
+      <div style="font-weight: bold; font-size: 15px;">📁 防水與外牆修繕</div>
+      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">屋頂・浴室・外牆（2 張）</div>
+    </button>
+  </div>
+
+  <div id="folder-viewer" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <strong id="folder-viewer-title" style="font-size: 15px; color: #1e2022;"></strong>
+      <button type="button" onclick="closeFolder()" style="padding: 6px 12px; background: #3f4347; color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer;">← 收合資料夾</button>
+    </div>
+    <div id="folder-viewer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;"></div>
+  </div>
+</section>
+
+<script>
+  const ALBUMS = {
+    structure: {
+      title: '結構新建與增建',
+      photos: [
+        { src: 'work1.jpg.jpg', caption: '01｜模板組立與支撐工程' },
+        { src: 'work4.jpg.jpg', caption: '02｜樓板配筋與混凝土灌漿' },
+        { src: 'work3.jpg.jpg', caption: '03｜RC 樓梯結構模板澆置' },
+        { src: 'work2.jpg.jpg', caption: '04｜牆體雙層鋼筋綁紮工程' },
+        { src: 'work5.jpg.jpg', caption: '05｜增建與外牆結構整合施工' }
+      ]
+    },
+    renovation: {
+      title: '老屋翻修與泥作',
+      photos: [
+        { src: 'photos/renovation/01.jpg', caption: '01｜室內隔間拆除與整地' },
+        { src: 'photos/renovation/02.jpg', caption: '02｜泥作砌磚與牆面粉光' }
+      ]
+    },
+    waterproof: {
+      title: '防水與外牆修繕',
+      photos: [
+        { src: 'photos/waterproof/01.jpg', caption: '01｜浴室防水塗佈與試水' },
+        { src: 'photos/waterproof/02.jpg', caption: '02｜外牆防水與收邊處理' }
+      ]
+    }
+  };
+
+  function openFolder(key) {
+    const album = ALBUMS[key];
+    if (!album) return;
+    document.getElementById('folder-viewer-title').textContent = '📂 ' + album.title;
+    const grid = document.getElementById('folder-viewer-grid');
+    grid.innerHTML = album.photos.map(function(item) {
+      return '<div onclick="openImg(this)" style="cursor: pointer; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #ddd;">' +
+        '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;">' +
+        '<div style="padding: 8px; font-size: 12px; color: #222;">' + item.caption + '</div>' +
+      '</div>';
+    }).join('');
+    document.getElementById('folder-viewer').style.display = 'block';
+  }
+
+  function closeFolder() {
+    document.getElementById('folder-viewer').style.display = 'none';
+  }
+</script>
   <!-- 線上快速諮詢與一鍵傳 LINE 區塊 -->
   <section id="quote-form" style="max-width: 600px; margin: 24px auto; padding: 22px; background: #1a1a1a; border: 1px solid #d4af37; border-radius: 12px; color: #f5f5f5; font-family: sans-serif; text-align: left;">
     <h3 style="color: #d4af37; text-align: center; margin-top: 0; font-size: 1.3em;">線上快速估價諮詢</h3>
