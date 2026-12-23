@@ -116,6 +116,96 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
 <div class="work-item" onclick="openImg(this)"><img src="work2.jpg.jpg" onerror="this.onerror=null;this.src='work2.jpg';" class="work-img"><div class="work-desc"><h4><span>04｜</span>牆體雙層鋼筋綁紮工程</h4><p>高密度鋼筋網綁紮與支撐加固，強化建築耐震結構強度</p></div></div>
 <div class="work-item wide" onclick="openImg(this)"><img src="work5.jpg.jpg" onerror="this.onerror=null;this.src='work5.jpg';" class="work-img"><div class="work-desc"><h4><span>05｜</span>增建與外牆結構整合施工</h4><p>新舊結構植筋銜接、陽台與外牆細部收邊，從基礎到完工單一窗口嚴格把關</p></div></div>
 </div>
+  <!-- 線上快速諮詢與一鍵傳 LINE 區塊 -->
+  <section id="quote-form" style="max-width: 600px; margin: 24px auto; padding: 22px; background: #1a1a1a; border: 1px solid #d4af37; border-radius: 12px; color: #f5f5f5; font-family: sans-serif; text-align: left;">
+    <h3 style="color: #d4af37; text-align: center; margin-top: 0; font-size: 1.3em;">線上快速估價諮詢</h3>
+    <p style="text-align: center; font-size: 0.9em; color: #cccccc; margin-bottom: 18px;">跟著以下兩個步驟，快速傳送需求並預約免費現場丈量</p>
+
+    <!-- Step 1：明確引導先加好友 ＋ 金色按鈕 -->
+    <div style="background: #262626; border: 1px solid #d4af37; border-radius: 10px; padding: 16px; margin-bottom: 22px; text-align: center;">
+      <div style="display: inline-block; background: #d4af37; color: #111; font-weight: bold; font-size: 0.8em; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;">
+        Step 1｜先加好友
+      </div>
+      <p style="margin: 0 0 12px 0; font-size: 0.92em; color: #f5f5f5; line-height: 1.5;">
+        <strong>尚未加入 LINE 好友請先點擊下方按鈕</strong><br>
+        <span style="font-size: 0.83em; color: #bbbbbb;">（成為好友後，下一步才能在 LINE 清單中直接選取傳送）</span>
+      </p>
+      <a href="https://line.me" target="_blank" style="display: inline-block; width: 100%; max-width: 320px; padding: 12px 16px; background: linear-gradient(135deg, #f3d06b, #d4af37); color: #111; font-weight: bold; font-size: 1em; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25); box-sizing: border-box;">
+        ➕ 點此先加 LINE 好友（免輸電話）
+      </a>
+    </div>
+
+    <!-- Step 2：填寫表單並一鍵帶入文字傳送 -->
+    <div style="margin-bottom: 14px;">
+      <div style="display: inline-block; background: #06C755; color: #fff; font-weight: bold; font-size: 0.8em; padding: 3px 10px; border-radius: 20px; margin-bottom: 6px;">
+        Step 2｜再傳需求
+      </div>
+      <p style="margin: 0; font-size: 0.95em; color: #d4af37; font-weight: bold;">填寫基本工程資訊，一鍵帶入文字傳送至 LINE</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">1. 工程地點（台南市哪一區）</label>
+        <input type="text" id="q_location" placeholder="例：台南市永康區、善化區" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #262626; color: #fff; box-sizing: border-box;">
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">2. 工程類型</label>
+        <select id="q_type" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #262626; color: #fff; box-sizing: border-box;">
+          <option value="老屋翻修／全室改建">老屋翻修／全室改建</option>
+          <option value="建築新建／結構增建">建築新建／結構增建</option>
+          <option value="局部修繕（泥作/防水/水電/門窗）">局部修繕（泥作/防水/水電/門窗）</option>
+          <option value="車庫／鐵皮鋼構工程">車庫／鐵皮鋼構工程</option>
+          <option value="其他工程統包諮詢">其他工程統包諮詢</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">3. 大約坪數</label>
+        <input type="text" id="q_ping" placeholder="例：室內約 28 坪、增建約 10 坪" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #262626; color: #fff; box-sizing: border-box;">
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">4. 需修繕或施作的項目說明</label>
+        <textarea id="q_detail" rows="3" placeholder="例：一樓後方想增建廚房、兩間浴室打除重做、頂樓防水..." style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #262626; color: #fff; box-sizing: border-box;"></textarea>
+      </div>
+
+      <div>
+        <label style="display: block; margin-bottom: 5px; font-size: 0.9em; color: #d4af37;">5. 您的稱呼與聯絡電話</label>
+        <input type="text" id="q_contact" placeholder="例：陳先生 0912-345-678" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #262626; color: #fff; box-sizing: border-box;">
+      </div>
+
+      <button onclick="sendToLine()" style="margin-top: 8px; padding: 14px; background: #06C755; color: #fff; font-weight: bold; font-size: 1.05em; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 10px rgba(6, 199, 85, 0.25);">
+        一鍵帶入文字傳送至 LINE 諮詢
+      </button>
+      <p style="text-align: center; font-size: 0.8em; color: #999; margin: 0;">※ 點擊後請在 LINE 好友清單選擇「潘郁翔」傳送（系統亦會自動複製文字備用）</p>
+    </div>
+  </section>
+
+  <script>
+  function sendToLine() {
+    const loc = document.getElementById('q_location').value.trim() || '未填寫';
+    const type = document.getElementById('q_type').value;
+    const ping = document.getElementById('q_ping').value.trim() || '未填寫';
+    const detail = document.getElementById('q_detail').value.trim() || '未填寫';
+    const contact = document.getElementById('q_contact').value.trim() || '未填寫';
+
+    const msg = '【翔大工程行｜線上估價諮詢】\n' +
+                '📍 工程地點：' + loc + '\n' +
+                '🏗️ 工程類型：' + type + '\n' +
+                '📐 大約坪數：' + ping + '\n' +
+                '📝 需求說明：' + detail + '\n' +
+                '👤 聯絡資訊：' + contact + '\n' +
+                '想預約免費現場丈量估價，謝謝！';
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(msg).catch(function() {});
+    }
+
+    const lineUrl = 'https://line.me' + encodeURIComponent(msg);
+    window.open(lineUrl, '_blank');
+  }
+  </script>
 <div class="bottom-cta"><div class="highlight">大台南地區免費到府丈量・透明分項報價</div><div class="sub">潘郁翔 0903-131-083（同 LINE 搜尋電話即可諮詢）</div></div>
 </div>
 </div>
