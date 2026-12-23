@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翔大工程行｜潘郁翔 電子名片</title>
+    <style>
+        :root {
+            --bg-color: #2c2e30;
+            --card-bg: #36393c;
+            --accent: #ff6b00;
+            --text-main: #ffffff;
+            --text-sub: #cccccc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 20px 15px;
+            min-height: 100vh;
+        }
+        .card-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            border-top: 6px solid var(--accent);
+        }
+        .header {
+            padding: 32px 24px 24px;
+            text-align: center;
+            background: linear-gradient(180deg, #404448 0%, var(--card-bg) 100%);
+        }
+        .company-tag {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.15);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        h1 { font-size: 28px; letter-spacing: 2px; margin-bottom: 6px; }
+        .title { color: var(--text-sub); font-size: 16px; }
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .service-badge {
+            background: #282a2c;
+            color: #eee;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            border-left: 3px solid var(--accent);
+        }
+        .info-list { padding: 10px 24px; }
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            text-decoration: none;
+            color: var(--text-main);
+        }
+        .info-item:last-child { border-bottom: none; }
+        .info-label { width: 75px; color: var(--accent); font-size: 14px; font-weight: bold; flex-shrink: 0; }
+        .info-value { font-size: 15px; word-break: break-all; }
+        .action-buttons {
+            padding: 16px 24px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .btn {
+            padding: 13px 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn:active { opacity: 0.8; }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-secondary { background: #4a4e52; color: #fff; }
+        .portfolio-section {
+            padding: 20px 24px 28px;
+            background: #2e3033;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            padding-left: 10px;
+            border-left: 4px solid var(--accent);
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .photo-box {
+            background: #3d4043;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+            padding: 8px;
+        }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .footer {
+            text-align: center;
+            padding: 14px;
+            font-size: 12px;
+            color: #888;
+            background: #252729;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="header">
+            <div class="company-tag">翔大工程行</div>
+            <h1>潘郁翔</h1>
+            <div class="title">負責人｜全案工程統包</div>
+            <div class="services">
+                <span class="service-badge">自地自建</span>
+                <span class="service-badge">新建工程</span>
+                <span class="service-badge">舊屋翻修</span>
+                <span class="service-badge">結構增建</span>
+            </div>
+        </div>
 
+        <div class="info-list">
+            <a href="tel:0900000000" class="info-item" id="phone-link">
+                <span class="info-label">聯絡電話</span>
+                <span class="info-value" id="phone-text">請點擊編輯電話號碼</span>
+            </a>
+            <div class="info-item">
+                <span class="info-label">服務地區</span>
+                <span class="info-value">大台南地區</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">統一編號</span>
+                <span class="info-value" id="tax-id">（可填入統編或地址）</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="downloadVCard()">加入通訊錄</button>
+            <button class="btn btn-secondary" onclick="shareCard()">分享這張名片</button>
+        </div>
+
+        <div class="portfolio-section">
+            <div class="section-title">工程實績紀錄</div>
+            <div class="photo-grid">
+                <!-- 之後上傳照片後，將 src="work1.jpg" 換成您的照片檔名即可 -->
+                <div class="photo-box">工程照片 1<br>(上傳 work1.jpg)</div>
+                <div class="photo-box">工程照片 2<br>(上傳 work2.jpg)</div>
+                <div class="photo-box">工程照片 3<br>(上傳 work3.jpg)</div>
+                <div class="photo-box">工程照片 4<br>(上傳 work4.jpg)</div>
+            </div>
+        </div>
+
+        <div class="footer">翔大工程行 © 專業統包・品質保證</div>
+    </div>
+
+    <script>
+        const contactInfo = {
+            name: "潘郁翔",
+            org: "翔大工程行",
+            title: "負責人｜工程統包",
+            tel: "0900-000-000", // 請改成您的實際手機號碼
+            address: "台南市"
+        };
+
+        function downloadVCard() {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                `N:${contactInfo.name};;;;`,
+                `FN:${contactInfo.name} - ${contactInfo.org}`,
+                `ORG:${contactInfo.org}`,
+                `TITLE:${contactInfo.title}`,
+                `TEL;TYPE=CELL:${contactInfo.tel}`,
+                `ADR;TYPE=WORK:;;${contactInfo.address};;;;`,
+                "NOTE:服務項目：自地自建、新建、舊屋翻修、增建（大台南地區）",
+                "END:VCARD"
+            ].join("\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "翔大工程行_潘郁翔.vcf";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function shareCard() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '翔大工程行｜潘郁翔 電子名片',
+                    text: '自地自建・新建・舊屋翻修・增建工程統包',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert("名片網址已複製！可直接貼上傳送給客戶。");
+            }
+        }
+    </script>
+</body>
+</html>
