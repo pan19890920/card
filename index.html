@@ -6,227 +6,270 @@
     <title>翔大工程行｜潘郁翔 電子名片</title>
     <style>
         :root {
-            --bg-color: #2c2e30;
-            --card-bg: #36393c;
+            --bg-dark: #1e2022;
+            --card-dark: #282b2e;
+            --card-light: #f4f5f7;
             --accent: #ff6b00;
-            --text-main: #ffffff;
-            --text-sub: #cccccc;
+            --line-green: #06c755;
+            --text-white: #ffffff;
+            --text-gray: #cccccc;
+            --text-dark: #222222;
+            --text-muted: #555555;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; }
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            background-color: #16181a;
             display: flex;
             justify-content: center;
-            padding: 20px 15px;
+            padding: 16px 12px;
             min-height: 100vh;
         }
         .card-container {
             width: 100%;
-            max-width: 420px;
-            background: var(--card-bg);
+            max-width: 440px;
+            background: var(--card-light);
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
-            border-top: 6px solid var(--accent);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.5);
         }
-        .header {
-            padding: 32px 24px 24px;
-            text-align: center;
-            background: linear-gradient(180deg, #404448 0%, var(--card-bg) 100%);
+        /* 上半部深色名片區 */
+        .top-section {
+            background: var(--bg-dark);
+            color: var(--text-white);
+            padding: 28px 22px 24px;
+            border-bottom: 5px solid var(--accent);
         }
-        .company-tag {
-            display: inline-block;
-            background: rgba(255, 107, 0, 0.15);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
-        h1 { font-size: 28px; letter-spacing: 2px; margin-bottom: 6px; }
-        .title { color: var(--text-sub); font-size: 16px; }
-        .services {
+        .brand-row {
             display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 16px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
         }
-        .service-badge {
-            background: #282a2c;
-            color: #eee;
-            padding: 6px 12px;
+        .company-name { font-size: 28px; font-weight: 800; letter-spacing: 2px; }
+        .slogan-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 5px 12px;
             border-radius: 6px;
             font-size: 13px;
-            border-left: 3px solid var(--accent);
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
         }
-        .info-list { padding: 10px 24px; }
-        .info-item {
+        .person-row {
             display: flex;
             align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            text-decoration: none;
-            color: var(--text-main);
-        }
-        .info-item:last-child { border-bottom: none; }
-        .info-label { width: 75px; color: var(--accent); font-size: 14px; font-weight: bold; flex-shrink: 0; }
-        .info-value { font-size: 15px; word-break: break-all; }
-        .action-buttons {
-            padding: 16px 24px 24px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 12px;
-        }
-        .btn {
-            padding: 13px 10px;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
+            font-size: 20px;
             font-weight: bold;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            transition: opacity 0.2s;
+            margin-bottom: 18px;
         }
-        .btn:active { opacity: 0.8; }
-        .btn-primary { background: var(--accent); color: #fff; }
-        .btn-secondary { background: #4a4e52; color: #fff; }
-        .portfolio-section {
-            padding: 20px 24px 28px;
-            background: #2e3033;
-        }
-        .section-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 14px;
-            padding-left: 10px;
+        .person-divider { color: var(--accent); font-weight: normal; }
+        .info-box {
+            background: var(--card-dark);
             border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
         }
-        .photo-grid {
+        .info-line {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #eaeaea;
+        }
+        .info-line a { color: var(--accent); font-weight: bold; text-decoration: none; }
+        /* 按鈕區 */
+        .btn-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
-        .photo-box {
-            background: #3d4043;
+        .btn {
+            padding: 12px 8px;
+            border: none;
             border-radius: 8px;
-            overflow: hidden;
-            aspect-ratio: 4/3;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #999;
-            font-size: 12px;
-            text-align: center;
-            padding: 8px;
         }
-        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
-        .footer {
+        .btn-full { grid-column: span 2; }
+        .btn-orange { background: var(--accent); }
+        .btn-line { background: var(--line-green); }
+        .btn-gray { background: #3f4347; }
+
+        /* 中間服務項目區 */
+        .service-section { padding: 24px 20px; }
+        .sec-header {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-dark);
             text-align: center;
-            padding: 14px;
-            font-size: 12px;
-            color: #888;
-            background: #252729;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #e0e2e5;
         }
+        .service-card {
+            background: #ffffff;
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .service-card h3 { font-size: 16px; color: var(--text-dark); margin-bottom: 5px; }
+        .service-card p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+        .guarantee-bar {
+            background: var(--bg-dark);
+            color: #fff;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        /* 工程實績紀錄區 */
+        .portfolio-section {
+            padding: 20px 20px 26px;
+            background: #ebedf0;
+            border-top: 3px solid var(--accent);
+        }
+        .port-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .port-title { font-size: 18px; font-weight: 800; color: var(--text-dark); }
+        .port-brand { font-size: 13px; font-weight: bold; color: var(--accent); }
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .work-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .work-item.wide { grid-column: span 2; }
+        .work-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            background: #cfd3d8;
+        }
+        .work-item.wide .work-img { aspect-ratio: 16/9; }
+        .work-desc { padding: 10px 12px; }
+        .work-desc h4 { font-size: 13px; color: var(--text-dark); margin-bottom: 4px; }
+        .work-desc h4 span { color: var(--accent); }
+        .work-desc p { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+        /* 底部聯絡區 */
+        .bottom-cta {
+            background: var(--bg-dark);
+            color: #fff;
+            text-align: center;
+            padding: 18px 16px;
+            margin-top: 16px;
+            border-radius: 10px;
+        }
+        .bottom-cta .highlight { color: var(--accent); font-size: 15px; font-weight: bold; margin-bottom: 6px; }
+        .bottom-cta .sub { font-size: 13px; color: #ddd; }
     </style>
 </head>
 <body>
     <div class="card-container">
-        <div class="header">
-            <div class="company-tag">翔大工程行</div>
-            <h1>潘郁翔</h1>
-            <div class="title">負責人｜全案工程統包</div>
-            <div class="services">
-                <span class="service-badge">自地自建</span>
-                <span class="service-badge">新建工程</span>
-                <span class="service-badge">舊屋翻修</span>
-                <span class="service-badge">結構增建</span>
+        <!-- 名片主視覺 -->
+        <div class="top-section">
+            <div class="brand-row">
+                <div class="company-name">翔大工程行</div>
+                <svg width="42" height="28" viewBox="0 0 60 40" fill="none" stroke="#ff6b00" stroke-width="2.5">
+                    <path d="M5 22 L22 8 L38 22 M28 16 L40 6 L55 20 M10 18 V34 H50 V16 M24 34 V23 H34 V34"/>
+                </svg>
+            </div>
+            <div class="slogan-badge">新建 ・ 改修 ・ 改建 ｜ 全案責任統包</div>
+            <div class="person-row">
+                <span>工程統包</span>
+                <span class="person-divider">|</span>
+                <span>潘郁翔</span>
+            </div>
+            <div class="info-box">
+                <div class="info-line">行動電話：<a href="tel:0903131083">0903-131-083</a> (同LINE ID)</div>
+                <div class="info-line">統一編號：47951830</div>
+                <div class="info-line">服務範圍：大台南地區｜免費現場丈量估價</div>
+                <div class="info-line">公司地址：台南市大內區頭社里頭社131之2號1樓</div>
+            </div>
+            <div class="btn-grid">
+                <button class="btn btn-orange btn-full" onclick="downloadVCard()">一鍵加入手機通訊錄</button>
+                <a href="tel:0903131083" class="btn btn-gray">立即撥打電話</a>
+                <button class="btn btn-line" onclick="copyLine()">複製 LINE ID 諮詢</button>
+                <button class="btn btn-gray btn-full" onclick="shareCard()">分享這張電子名片</button>
             </div>
         </div>
 
-        <div class="info-list">
-            <a href="tel:0900000000" class="info-item" id="phone-link">
-                <span class="info-label">聯絡電話</span>
-                <span class="info-value" id="phone-text">請點擊編輯電話號碼</span>
-            </a>
-            <div class="info-item">
-                <span class="info-label">服務地區</span>
-                <span class="info-value">大台南地區</span>
+        <!-- 一站式施工整合 -->
+        <div class="service-section">
+            <div class="sec-header">全案工程統包 ・ 一站式施工整合</div>
+            <div class="service-card">
+                <h3>建築新建與結構增建</h3>
+                <p>自地自建｜RC鋼筋混凝土結構｜增建｜車庫鐵皮鋼構</p>
             </div>
-            <div class="info-item">
-                <span class="info-label">統一編號</span>
-                <span class="info-value" id="tax-id">（可填入統編或地址）</span>
+            <div class="service-card">
+                <h3>老屋翻修與格局改建</h3>
+                <p>老屋全室翻新｜隔間拆除重整｜外牆拉皮修繕｜屋頂浴室防水抓漏</p>
             </div>
+            <div class="service-card">
+                <h3>室內外裝修工種整合</h3>
+                <p>拆除清運｜泥作砌磚貼磚｜水電管線更新｜鋁門窗電動捲門｜木作油漆</p>
+            </div>
+            <div class="guarantee-bar">單一窗口對接 ・ 工期精準控管 ・ 責任施工保固</div>
         </div>
 
-        <div class="action-buttons">
-            <button class="btn btn-primary" onclick="downloadVCard()">加入通訊錄</button>
-            <button class="btn btn-secondary" onclick="shareCard()">分享這張名片</button>
-        </div>
-
+        <!-- 工程實績 -->
         <div class="portfolio-section">
-            <div class="section-title">工程實績紀錄</div>
-            <div class="photo-grid">
-                <!-- 之後上傳照片後，將 src="work1.jpg" 換成您的照片檔名即可 -->
-                <div class="photo-box">工程照片 1<br>(上傳 work1.jpg)</div>
-                <div class="photo-box">工程照片 2<br>(上傳 work2.jpg)</div>
-                <div class="photo-box">工程照片 3<br>(上傳 work3.jpg)</div>
-                <div class="photo-box">工程照片 4<br>(上傳 work4.jpg)</div>
+            <div class="port-header">
+                <span class="port-title">工程實績｜結構與現場施工</span>
+                <span class="port-brand">翔大工程行</span>
             </div>
-        </div>
-
-        <div class="footer">翔大工程行 © 專業統包・品質保證</div>
-    </div>
-
-    <script>
-        const contactInfo = {
-            name: "潘郁翔",
-            org: "翔大工程行",
-            title: "負責人｜工程統包",
-            tel: "0900-000-000", // 請改成您的實際手機號碼
-            address: "台南市"
-        };
-
-        function downloadVCard() {
-            const vcard = [
-                "BEGIN:VCARD",
-                "VERSION:3.0",
-                `N:${contactInfo.name};;;;`,
-                `FN:${contactInfo.name} - ${contactInfo.org}`,
-                `ORG:${contactInfo.org}`,
-                `TITLE:${contactInfo.title}`,
-                `TEL;TYPE=CELL:${contactInfo.tel}`,
-                `ADR;TYPE=WORK:;;${contactInfo.address};;;;`,
-                "NOTE:服務項目：自地自建、新建、舊屋翻修、增建（大台南地區）",
-                "END:VCARD"
-            ].join("\n");
-
-            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "翔大工程行_潘郁翔.vcf";
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        function shareCard() {
-            if (navigator.share) {
-                navigator.share({
-                    title: '翔大工程行｜潘郁翔 電子名片',
-                    text: '自地自建・新建・舊屋翻修・增建工程統包',
-                    url: window.location.href
-                });
-            } else {
-                navigator.clipboard.writeText(window.location.href);
-                alert("名片網址已複製！可直接貼上傳送給客戶。");
-            }
-        }
-    </script>
-</body>
-</html>
+            <div class="work-grid">
+                <div class="work-item">
+                    <img src="work1.jpg" alt="模板組立與支撐工程" class="work-img">
+                    <div class="work-desc">
+                        <h4><span>01｜</span>模板組立與支撐工程</h4>
+                        <p>精準放樣組模、鋼管支撐穩固，確保結構尺寸垂直度</p>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <img src="work2.jpg" alt="樓板配筋與混凝土灌漿" class="work-img">
+                    <div class="work-desc">
+                        <h4><span>02｜</span>樓板配筋與混凝土灌漿</h4>
+                        <p>雙層鋼筋綁紮、管線預埋定位，確實搗實整平養護</p>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <img src="work3.jpg" alt="RC 樓梯結構模板澆置" class="work-img">
+                    <div class="work-desc">
+                        <h4><span>03｜</span>RC 樓梯結構模板澆置</h4>
+                        <p>踏階高程精準放樣、滿堂支撐加固，打造安全耐用結構</p>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <img src="work4.jpg" alt="牆體雙層鋼筋綁紮工程" class="work-img">
+                    <div class="work-desc">
+                        <h4><span>04｜</span>牆體雙層鋼筋綁紮工程</h4>
+                        <p>高密度鋼筋網綁紮與支撐加固，強化建築耐震結構強度</p>
+                    </div>
+                </div>
+                <div class="work-item wide">
