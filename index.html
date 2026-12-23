@@ -129,8 +129,7 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
         <strong>尚未加入 LINE 好友請先點擊下方按鈕</strong><br>
         <span style="font-size: 0.83em; color: #bbbbbb;">（成為好友後，下一步才能在 LINE 清單中直接選取傳送）</span>
       </p>
-          <a href="https://line.me /ti/p/nUSLd7dnP5" target="_blank" style="display: inline-block; width: 100%; max-width: 320px; padding: 12px 16px; background: linear-gradient(135deg, #f3d06b, #d4af37); color: #111; font-weight: bold; font-size: 1em; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25); box-sizing: border-box;">
-
+<a href="javascript:void(0)" onclick="addLineFriend()" style="display: inline-block; width: 100%; max-width: 320px; padding: 12px 16px; background: linear-gradient(135deg, #f3d06b, #d4af37); color: #111; font-weight: bold; font-size: 1em; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25); box-sizing: border-box;">
         ➕ 點此先加 LINE 好友（免輸電話）
       </a>
     </div>
@@ -228,12 +227,11 @@ function openMap(){var u=["https:/","/www.google.","com/maps/search/?api=1&query
 function openQR(){var q=["https:/","/api.qrserver.","com/v1/create-qr-code/?size=260x260&data="].join("");document.getElementById("modal-img").src=q+encodeURIComponent(window.location.href);document.getElementById("modal-title").innerText="翔大工程行｜電子名片 QR Code";document.getElementById("modal-sub").innerText="請客戶使用手機相機或 LINE 掃描即可開啟名片";document.getElementById("modal").classList.add("open");}
 function openImg(el){document.getElementById("modal-img").src=el.querySelector("img").src;document.getElementById("modal-title").innerText=el.querySelector("h4").innerText;document.getElementById("modal-sub").innerText=el.querySelector("p").innerText;document.getElementById("modal").classList.add("open");}
 function closeModal(){document.getElementById("modal").classList.remove("open");}
-</script>
+function addLineFriend(){var u=["https://","line.me/","ti/p/nUSLd7dnP5"].join("");window.location.href=u;}
 <!-- 右下角固定懸浮快捷列 -->
 <div style="position: fixed; right: 16px; bottom: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; align-items: flex-end;">
   <!-- 快捷鈕 1：先加 LINE 好友 -->
-  <a href="https://line.me /ti/p/nUSLd7dnP5" target="_blank" style="display: flex; align-items: center; gap: 6px; padding: 11px 16px; background: linear-gradient(135deg, #f3d06b, #d4af37); color: #111; font-weight: bold; font-size: 0.92em; text-decoration: none; border-radius: 50px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); border: 1px solid #fff3c4;">
-
+  <a href="javascript:void(0)" onclick="addLineFriend()" style="display: flex; align-items: center; gap: 6px; padding: 11px 16px; background: linear-gradient(135deg, #f3d06b, #d4af37); color: #111; font-weight: bold; font-size: 0.92em; text-decoration: none; border-radius: 50px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); border: 1px solid #fff3c4;">
     <span>➕</span>
     <span>加 LINE 好友</span>
   </a>
