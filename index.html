@@ -1,99 +1,45 @@
-<!DOCTYPE html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>翔大工程行｜潘郁翔 電子名片</title>
-<style>
-:root{--bg-dark:#1e2022;--card-dark:#282b2e;--card-light:#f4f5f7;--accent:#ff6b00;--line-green:#06c755;--text-white:#ffffff;--text-dark:#222222;--text-muted:#555555;}
-*{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;}
-body{background-color:#16181a;display:flex;justify-content:center;padding:16px 12px;min-height:100vh;}
-.card-container{width:100%;max-width:440px;background:var(--card-light);border-radius:16px;overflow:hidden;box-shadow:0 14px 35px rgba(0,0,0,0.5);}
-.top-section{background:var(--bg-dark);color:var(--text-white);padding:28px 22px 24px;border-bottom:5px solid var(--accent);}
-.brand-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
-.company-name{font-size:28px;font-weight:800;letter-spacing:2px;}
-.slogan-badge{display:inline-block;background:var(--accent);color:#fff;padding:5px 12px;border-radius:6px;font-size:13px;font-weight:bold;letter-spacing:1px;margin-bottom:16px;}
-.person-row{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:bold;margin-bottom:18px;}
-.person-divider{color:var(--accent);font-weight:normal;}
-.info-box{background:var(--card-dark);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin-bottom:18px;}
-.info-line{font-size:14px;line-height:1.8;color:#eaeaea;}
-.info-line a{color:var(--accent);font-weight:bold;text-decoration:none;}
-.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.btn{padding:12px 8px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;color:var(--text-white);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
-.btn:active{opacity:0.8;}
-.btn-full{grid-column:span 2;}
-.btn-orange{background:var(--accent);}
-.btn-line{background:var(--line-green);}
-.btn-gray{background:#3f4347;}
-.service-section{padding:24px 20px;}
-.sec-header{font-size:18px;font-weight:800;color:var(--text-dark);text-align:center;padding-bottom:12px;margin-bottom:16px;border-bottom:2px solid #e0e2e5;}
-.service-card{background:#ffffff;border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
-.service-card h3{font-size:16px;color:var(--text-dark);margin-bottom:5px;}
-.service-card p{font-size:13px;color:var(--text-muted);line-height:1.5;}
-.guarantee-bar{background:var(--bg-dark);color:#fff;text-align:center;padding:12px;border-radius:8px;font-size:13px;font-weight:bold;letter-spacing:1px;margin-top:6px;}
-.portfolio-section{padding:20px 20px 26px;background:#ebedf0;border-top:3px solid var(--accent);}
-.port-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
-.port-title{font-size:18px;font-weight:800;color:var(--text-dark);}
-.port-brand{font-size:13px;font-weight:bold;color:var(--accent);}
-.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.work-item{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
-.work-item.wide{grid-column:span 2;}
-.work-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#cfd3d8;}
-.work-item.wide .work-img{aspect-ratio:16/9;}
-.work-desc{padding:10px 12px;}
-.work-desc h4{font-size:13px;color:var(--text-dark);margin-bottom:4px;}
-.work-desc h4 span{color:var(--accent);}
-.work-desc p{font-size:12px;color:var(--text-muted);line-height:1.45;}
-.bottom-cta{background:var(--bg-dark);color:#fff;text-align:center;padding:18px 16px;margin-top:16px;border-radius:10px;}
-.bottom-cta .highlight{color:var(--accent);font-size:15px;font-weight:bold;margin-bottom:6px;}
-.bottom-cta .sub{font-size:13px;color:#ddd;}
-</style>
-</head>
-<body>
-<div class="card-container">
-<div class="top-section">
-<div class="brand-row">
-<div class="company-name">翔大工程行</div>
-<svg width="42" height="28" viewBox="0 0 60 40" fill="none" stroke="#ff6b00" stroke-width="2.5"><path d="M5 22 L22 8 L38 22 M28 16 L40 6 L55 20 M10 18 V34 H50 V16 M24 34 V23 H34 V34"/></svg>
+<!-- 合作與服務流程區塊 -->
+<div style="background: #1a1d24; border: 1px solid #2d323e; border-radius: 16px; padding: 22px 18px; margin: 20px 0; text-align: left;">
+  <div style="text-align: center; margin-bottom: 16px;">
+    <span style="color: #eab308; font-size: 13px; font-weight: bold; letter-spacing: 2px;">SERVICE PROCESS</span>
+    <h3 style="color: #ffffff; font-size: 18px; margin: 4px 0 0 0;">標準統包服務流程</h3>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <!-- 步驟 1 -->
+    <div style="display: flex; align-items: flex-start; gap: 12px; background: #111318; padding: 12px 14px; border-radius: 10px; border-left: 3px solid #eab308;">
+      <div style="background: #eab308; color: #111318; font-weight: bold; font-size: 13px; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px;">1</div>
+      <div>
+        <div style="color: #ffffff; font-weight: bold; font-size: 15px;">免費現場丈量</div>
+        <div style="color: #9ca3af; font-size: 13px; margin-top: 2px;">大台南地區到府勘查現況、傾聽需求與尺寸丈量</div>
+      </div>
+    </div>
+
+    <!-- 步驟 2 -->
+    <div style="display: flex; align-items: flex-start; gap: 12px; background: #111318; padding: 12px 14px; border-radius: 10px; border-left: 3px solid #eab308;">
+      <div style="background: #eab308; color: #111318; font-weight: bold; font-size: 13px; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px;">2</div>
+      <div>
+        <div style="color: #ffffff; font-weight: bold; font-size: 15px;">透明分項報價</div>
+        <div style="color: #9ca3af; font-size: 13px; margin-top: 2px;">依各工種明確列項與單價，預算清楚不模糊</div>
+      </div>
+    </div>
+
+    <!-- 步驟 3 -->
+    <div style="display: flex; align-items: flex-start; gap: 12px; background: #111318; padding: 12px 14px; border-radius: 10px; border-left: 3px solid #eab308;">
+      <div style="background: #eab308; color: #111318; font-weight: bold; font-size: 13px; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px;">3</div>
+      <div>
+        <div style="color: #ffffff; font-weight: bold; font-size: 15px;">簽約排程施工</div>
+        <div style="color: #9ca3af; font-size: 13px; margin-top: 2px;">確認工期進度與工程合約，單一窗口統籌各工班</div>
+      </div>
+    </div>
+
+    <!-- 步驟 4 -->
+    <div style="display: flex; align-items: flex-start; gap: 12px; background: #111318; padding: 12px 14px; border-radius: 10px; border-left: 3px solid #eab308;">
+      <div style="background: #eab308; color: #111318; font-weight: bold; font-size: 13px; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px;">4</div>
+      <div>
+        <div style="color: #ffffff; font-weight: bold; font-size: 15px;">完工驗收保固</div>
+        <div style="color: #9ca3af; font-size: 13px; margin-top: 2px;">逐項檢核施工品質、清潔點交並提供責任保固</div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="slogan-badge">新建 ・ 改修 ・ 改建 ｜ 全案責任統包</div>
-<div class="person-row"><span>工程統包</span><span class="person-divider">|</span><span>潘郁翔</span></div>
-<div class="info-box">
-<div class="info-line">行動電話：<a href="tel:0903131083">0903-131-083</a> (同LINE ID)</div>
-<div class="info-line">統一編號：47951830</div>
-<div class="info-line">服務範圍：大台南地區｜免費現場丈量估價</div>
-<div class="info-line">公司地址：台南市大內區頭社里頭社131之2號1樓</div>
-</div>
-<div class="btn-grid">
-<button type="button" class="btn btn-orange btn-full" onclick="downloadVCard()">一鍵加入手機通訊錄</button>
-<a href="tel:0903131083" class="btn btn-gray">立即撥打電話</a>
-<a href="https://line.me/ti/p/nUSLd7dnP5" target="_blank" class="btn btn-line">一鍵加 LINE 諮詢</a>
-<button type="button" class="btn btn-gray btn-full" onclick="shareCard()">分享這張電子名片</button>
-</div>
-</div>
-<div class="service-section">
-<div class="sec-header">全案工程統包 ・ 一站式施工整合</div>
-<div class="service-card"><h3>建築新建與結構增建</h3><p>自地自建｜RC鋼筋混凝土結構｜增建｜車庫鐵皮鋼構</p></div>
-<div class="service-card"><h3>老屋翻修與格局改建</h3><p>老屋全室翻新｜隔間拆除重整｜外牆拉皮修繕｜屋頂浴室防水抓漏</p></div>
-<div class="service-card"><h3>室內外裝修工種整合</h3><p>拆除清運｜泥作砌磚貼磚｜水電管線更新｜鋁門窗電動捲門｜木作油漆</p></div>
-<div class="guarantee-bar">單一窗口對接 ・ 工期精準控管 ・ 責任施工保固</div>
-</div>
-<div class="portfolio-section">
-<div class="port-header"><span class="port-title">工程實績｜結構與現場施工</span><span class="port-brand">翔大工程行</span></div>
-<div class="work-grid">
-<div class="work-item"><img src="work1.jpg.jpg" onerror="this.onerror=null;this.src='work1.jpg';" class="work-img"><div class="work-desc"><h4><span>01｜</span>模板組立與支撐工程</h4><p>精準放樣組模、鋼管支撐穩固，確保結構尺寸垂直度</p></div></div>
-<div class="work-item"><img src="work4.jpg.jpg" onerror="this.onerror=null;this.src='work4.jpg';" class="work-img"><div class="work-desc"><h4><span>02｜</span>樓板配筋與混凝土灌漿</h4><p>雙層鋼筋綁紮、管線預埋定位，確實搗實整平養護</p></div></div>
-<div class="work-item"><img src="work3.jpg.jpg" onerror="this.onerror=null;this.src='work3.jpg';" class="work-img"><div class="work-desc"><h4><span>03｜</span>RC 樓梯結構模板澆置</h4><p>踏階高程精準放樣、滿堂支撐加固，打造安全耐用結構</p></div></div>
-<div class="work-item"><img src="work2.jpg.jpg" onerror="this.onerror=null;this.src='work2.jpg';" class="work-img"><div class="work-desc"><h4><span>04｜</span>牆體雙層鋼筋綁紮工程</h4><p>高密度鋼筋網綁紮與支撐加固，強化建築耐震結構強度</p></div></div>
-<div class="work-item wide"><img src="work5.jpg.jpg" onerror="this.onerror=null;this.src='work5.jpg';" class="work-img"><div class="work-desc"><h4><span>05｜</span>增建與外牆結構整合施工</h4><p>新舊結構植筋銜接、陽台與外牆細部收邊，從基礎到完工單一窗口嚴格把關</p></div></div>
-</div>
-<div class="bottom-cta"><div class="highlight">大台南地區免費到府丈量・透明分項報價</div><div class="sub">潘郁翔 0903-131-083（同 LINE 搜尋電話即可諮詢）</div></div>
-</div>
-</div>
-<script>
-function fallbackCopy(text){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
-function downloadVCard(){var isLine=/Line/i.test(navigator.userAgent);if(isLine){alert("【溫馨提醒】\nLINE 內建瀏覽器會阻擋直接儲存通訊錄。\n\n請點擊畫面右上角「⋮」或右下角分享圖示，選擇「使用預設瀏覽器開啟（Safari / Chrome）」，再按一次按鈕即可一鍵存入通訊錄！");return;}var vcard="BEGIN:VCARD\r\nVERSION:3.0\r\nN:潘;郁翔;;;\r\nFN:潘郁翔 - 翔大工程行\r\nORG:翔大工程行\r\nTITLE:負責人｜工程統包\r\nTEL;TYPE=CELL,VOICE:0903131083\r\nADR;TYPE=WORK:;;台南市大內區頭社里頭社131之2號1樓;;;;\r\nNOTE:統一編號：47951830｜新建、改修、改建全案責任統包（LINE ID：0903131083）\r\nEND:VCARD";var blob=new Blob([vcard],{type:"text/vcard;charset=utf-8;"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="翔大工程行_潘郁翔.vcf";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);}
-function shareCard(){var url=window.location.href;if(navigator.share){navigator.share({title:"翔大工程行｜潘郁翔 電子名片",text:"新建・改修・改建全案責任統包｜大台南地區免費現場丈量估價",url:url}).catch(function(){});}else{fallbackCopy(url);alert("名片網址已複製！可直接到 LINE 貼上傳送給客戶：\n"+url);}}
-</script>
-</body>
-</html>
