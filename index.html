@@ -178,7 +178,7 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px;">
     <button type="button" onclick="openFolder('structure')" style="text-align: left; padding: 14px; background: #1e2022; color: #fff; border: 1px solid #3a3d42; border-left: 4px solid #ff6b00; border-radius: 10px; cursor: pointer;">
       <div style="font-weight: bold; font-size: 15px;">📁 結構新建與增建</div>
-      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">模板・配筋・灌漿（5 張）</div>
+      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">模板・配筋・灌漿（3 張）</div>
     </button>
 
     <button type="button" onclick="openFolder('renovation')" style="text-align: left; padding: 14px; background: #1e2022; color: #fff; border: 1px solid #3a3d42; border-left: 4px solid #ff6b00; border-radius: 10px; cursor: pointer;">
@@ -188,7 +188,7 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
 
     <button type="button" onclick="openFolder('waterproof')" style="text-align: left; padding: 14px; background: #1e2022; color: #fff; border: 1px solid #3a3d42; border-left: 4px solid #ff6b00; border-radius: 10px; cursor: pointer;">
       <div style="font-weight: bold; font-size: 15px;">📁 防水與外牆修繕</div>
-      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">屋頂・浴室・外牆（2 張）</div>
+      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">屋頂・浴室・外牆（4 張）</div>
     </button>
   </div>
 
@@ -208,12 +208,45 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
       photos: [
         { src: 'work1.jpg.jpg', caption: '01｜模板組立與支撐工程' },
         { src: 'work4.jpg.jpg', caption: '02｜樓板配筋與混凝土灌漿' },
-        { src: 'work3.jpg.jpg', caption: '03｜RC 樓梯結構模板澆置' },
-        { src: 'work2.jpg.jpg', caption: '04｜牆體雙層鋼筋綁紮工程' },
-        { src: 'work5.jpg.jpg', caption: '05｜增建與外牆結構整合施工' }
+        { src: 'work3.jpg.jpg', caption: '03｜RC 樓梯結構模板澆置' }
       ]
     },
     renovation: {
+      title: '老屋翻修與泥作',
+      photos: [
+        { src: 'photos/renovation/01.jpg', caption: '01｜室內隔間拆除與整地' },
+        { src: 'photos/renovation/02.jpg', caption: '02｜泥作砌磚與牆面粉光' }
+      ]
+    },
+    waterproof: {
+      title: '防水與外牆修繕',
+      photos: [
+        { src: 'photos/waterproof/01.jpg', caption: '01｜浴室防水塗佈與試水' },
+        { src: 'photos/waterproof/02.jpg', caption: '02｜外牆防水與收邊處理' },
+        { src: 'work2.jpg.jpg', caption: '03｜牆體雙層鋼筋綁紮工程' },
+        { src: 'work5.jpg.jpg', caption: '04｜增建與外牆結構整合施工' }
+      ]
+    }
+  };
+
+  function openFolder(key) {
+    const album = ALBUMS[key];
+    if (!album) return;
+    document.getElementById('folder-viewer-title').textContent = '📂 ' + album.title;
+    const grid = document.getElementById('folder-viewer-grid');
+    grid.innerHTML = album.photos.map(function(item) {
+      return '<div onclick="openImg(this)" style="cursor: pointer; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #ddd;">' +
+        '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;">' +
+        '<div style="padding: 8px; font-size: 12px; color: #222;">' + item.caption + '</div>' +
+      '</div>';
+    }).join('');
+    document.getElementById('folder-viewer').style.display = 'block';
+  }
+
+  function closeFolder() {
+    document.getElementById('folder-viewer').style.display = 'none';
+  }
+</script>
       title: '老屋翻修與泥作',
       photos: [
         { src: 'photos/renovation/01.jpg', caption: '01｜室內隔間拆除與整地' },
