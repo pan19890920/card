@@ -232,7 +232,10 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
       <div style="font-weight: bold; font-size: 15px;">📁 打石清運</div>
       <div style="font-size: 12px; color: #bbb; margin-top: 4px;">拆除・打石・清運（8 張）</div>
     </button>
-    
+    <button type="button" onclick="openFolder('waterproof')" style="text-align: left; padding: 14px; background: #2c2f33; color: #fff; border: 1px solid #444; border-radius: 10px; cursor: pointer;">
+      <div style="font-weight: bold; font-size: 15px;">📁 防水與外牆修繕</div>
+      <div style="font-size: 12px; color: #bbb; margin-top: 4px;">屋頂・浴室・外牆（4 張）</div>
+    </button>
   </div>
 
   <div id="folder-viewer" style="display: none;">
@@ -269,7 +272,20 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
         { src: 'work2.jpg.jpg', caption: '03｜牆體雙層鋼筋綁紮工程' },
         { src: 'work5.jpg.jpg', caption: '04｜增建與外牆結構整合施工' }
       ]
-    }
+    }, 
+    demolition: {
+    title: '打石清運',
+    photos: [
+      { src: 'S__52772868_0.jpg', caption: '01｜現場放樣尺寸標示' },
+      { src: 'S__52772869_0.jpg', caption: '02｜磚牆門洞開口打除' },
+      { src: 'S__52772870_0.jpg', caption: '03｜對外通道拆除貫通' },
+      { src: 'S__52772871_0.jpg', caption: '04｜室內隔間牆體打石拆除' },
+      { src: 'S__52772872_0.jpg', caption: '05｜構造打除與結構安全確認' },
+      { src: 'S__52772873_0.jpg', caption: '06｜室內廢棄物集中與推車清運' },
+      { src: 'S__52772874_0.jpg', caption: '07｜戶外磚石廢料集中堆置' },
+      { src: 'S__52772875_0.jpg', caption: '08｜一樓門面打石清運作業' }
+    ]
+  }
   };
 
   function openFolder(key) {
