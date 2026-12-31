@@ -237,6 +237,10 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
       <div style="font-weight: bold; font-size: 15px;">📁 防水與外牆修繕</div>
       <div style="font-size: 12px; color: #bbb; margin-top: 4px;">屋頂・浴室・外牆（4 張）</div>
     </button>
+    <button type="button" onclick="openFolder('renovationFacade')" style="text-align: left; padding: 14px; background: #2c2f33; color: #fff; border: 1px solid #444; border-radius: 10px; cursor: pointer;">
+        <div style="font-weight: bold; font-size: 15px;">📁 透天前後增建與外觀翻新</div>
+        <div style="font-size: 12px; color: #bbb; margin-top: 4px;">外牆拉皮・格柵・電動捲門（2 張）</div>
+      </button>
   </div>
 
   <div id="folder-viewer" style="display: none;">
@@ -287,6 +291,14 @@ body{background-color:#16181a;display:flex;justify-content:center;padding:16px 1
       { src: 'S__52772875_0.jpg', caption: '08｜一樓門面打石清運作業' }
     ]
   }
+    ,
+    renovationFacade: {
+      title: '透天前後增建與外觀翻新',
+      photos: [
+        { src: 'image_41102567.jpg', caption: '01｜前側增建車庫與電動捲門・全棟外牆拉皮翻新' },
+        { src: 'image_13cc5cd9.jpg', caption: '02｜後側增建玄關門面・二樓木格柵玻璃欄杆與外牆塗料' }
+      ]
+    }
   };
 
   function openFolder(key) {
